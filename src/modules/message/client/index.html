@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Messages — Client</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Messages</h1>
+        <div id="auth-area"></div>
+      </header>
+
+      <main id="main">
+        <section id="controls" class="card">
+          <div id="create-form">
+            <h3>Create message</h3>
+            <div class="form-row">
+              <input id="to" class="input" placeholder="To (recipient)" />
+              <textarea
+                id="body"
+                class="input"
+                placeholder="Message body"
+              ></textarea>
+              <div class="row">
+                <button id="createBtn" class="btn">Create</button>
+                <button id="refreshBtn" class="btn ghost">Refresh</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="list" class="card">
+          <div class="header-row">
+            <h3>All messages</h3>
+            <div class="small" id="meta"></div>
+          </div>
+          <div id="messages" class="list"></div>
+        </section>
+      </main>
+
+      <footer class="foot small">
+        Developer docs:
+        <a href="http://localhost:3000/api-docs/" target="_blank" rel="noopener"
+          >Swagger</a
+        >
+      </footer>
+    </div>
+
+    <!-- Global overlay for modals -->
+    <div id="overlay" class="overlay hidden" aria-hidden="true">
+      <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="global-loader" class="global-loader hidden" aria-hidden="true">
+      <div class="spinner"></div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
